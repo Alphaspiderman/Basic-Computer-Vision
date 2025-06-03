@@ -19,6 +19,10 @@ public class Main {
         basicOps.readAndDisplayImage(imagePath);
         basicOps.playVideoFrameByFrame(videoPath);
 
+        IntensityTransformations intensityOps = new IntensityTransformations();
+        intensityOps.applyNegativeTransformation(imagePath);
+        intensityOps.applyLogTransformation(imagePath);
+
         System.out.println("Operations completed.");
         System.exit(0);
     }

@@ -23,6 +23,10 @@ public class Main {
         intensityOps.applyNegativeTransformation(imagePath);
         intensityOps.applyLogTransformation(imagePath);
 
+        ImageEnhancement imageEnhancement = new ImageEnhancement();
+        imageEnhancement.applyGrayLevelSlicing(imagePath);
+        imageEnhancement.applyHistogramEqualization(imagePath);
+
         System.out.println("Operations completed.");
         System.exit(0);
     }

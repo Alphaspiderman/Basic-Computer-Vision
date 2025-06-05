@@ -27,6 +27,11 @@ public class Main {
         imageEnhancement.applyGrayLevelSlicing(imagePath);
         imageEnhancement.applyHistogramEqualization(imagePath);
 
+        ImageDenoising imageDenoising = new ImageDenoising();
+        imageDenoising.applyMeanFilter(imagePath);
+        imageDenoising.applyMedianFilter(imagePath);
+        imageDenoising.applyLaplacianFilter(imagePath);
+
         System.out.println("Operations completed.");
         System.exit(0);
     }

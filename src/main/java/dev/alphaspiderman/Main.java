@@ -12,10 +12,10 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Welcome to OpenCV Version: " + Core.VERSION);
 
-        BasicOperations basicOps = new BasicOperations();
         String imagePath = "src/main/resources/assets/images/SampleImage.jpg";
         String videoPath = "src/main/resources/assets/videos/sample.webm";
 
+        BasicOperations basicOps = new BasicOperations();
         basicOps.readAndDisplayImage(imagePath);
         basicOps.playVideoFrameByFrame(videoPath);
 
@@ -31,6 +31,12 @@ public class Main {
         imageDenoising.applyMeanFilter(imagePath);
         imageDenoising.applyMedianFilter(imagePath);
         imageDenoising.applyLaplacianFilter(imagePath);
+
+        GeometricTransformations geometricTransformations = new GeometricTransformations();
+        geometricTransformations.applyRotation(imagePath);
+        geometricTransformations.applyScaling(imagePath);
+        geometricTransformations.applyTranslation(imagePath);
+        geometricTransformations.applyShear(imagePath);
 
         System.out.println("Operations completed.");
         System.exit(0);

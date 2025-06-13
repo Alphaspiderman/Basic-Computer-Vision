@@ -4,78 +4,98 @@ import javax.swing.*;
 import java.awt.*;
 
 public class MainGUI extends JFrame {
-    private final String imagePath = "src/main/resources/assets/images/SampleImage.jpg";
-    private final String videoPath = "src/main/resources/assets/videos/sample.webm";
+    private JTextField imagePathField;
+    private JTextField videoPathField;
 
     public MainGUI() {
         setTitle("Basic Computer Vision Operations");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(400, 600);
-        setLayout(new GridLayout(0, 1, 10, 10));
+        setSize(500, 700);
+        setLayout(new BorderLayout(10, 10));
+
+        // Top panel for path input
+        JPanel pathPanel = new JPanel(new GridLayout(2, 2, 5, 5));
+        pathPanel.setBorder(BorderFactory.createTitledBorder("Input Paths"));
+        pathPanel.add(new JLabel("Image Path:"));
+        imagePathField = new JTextField(
+                "D:\\SampleImage.jpg");
+        pathPanel.add(imagePathField);
+        pathPanel.add(new JLabel("Video Path:"));
+        videoPathField = new JTextField(
+                "D:\\sample.webm");
+        pathPanel.add(videoPathField);
+        add(pathPanel, BorderLayout.NORTH);
+
+        // Center panel for operation buttons
+        JPanel centerPanel = new JPanel(new GridLayout(0, 1, 10, 10));
 
         // BasicOperations Panel
         JPanel basicOpsPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         basicOpsPanel.setBorder(BorderFactory.createTitledBorder("Basic Operations"));
         JButton btnReadDisplayImage = new JButton("Read and Display Image");
-        btnReadDisplayImage.addActionListener(e -> new BasicOperations().readAndDisplayImage(imagePath));
+        btnReadDisplayImage.addActionListener(e -> new BasicOperations().readAndDisplayImage(imagePathField.getText()));
         basicOpsPanel.add(btnReadDisplayImage);
         JButton btnPlayVideo = new JButton("Play Video Frame by Frame");
-        btnPlayVideo.addActionListener(e -> new BasicOperations().playVideoFrameByFrame(videoPath));
+        btnPlayVideo.addActionListener(e -> new BasicOperations().playVideoFrameByFrame(videoPathField.getText()));
         basicOpsPanel.add(btnPlayVideo);
-        add(basicOpsPanel);
+        centerPanel.add(basicOpsPanel);
 
         // IntensityTransformations Panel
         JPanel intensityPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         intensityPanel.setBorder(BorderFactory.createTitledBorder("Intensity Transformations"));
         JButton btnNegative = new JButton("Apply Negative Transformation");
-        btnNegative.addActionListener(e -> new IntensityTransformations().applyNegativeTransformation(imagePath));
+        btnNegative.addActionListener(
+                e -> new IntensityTransformations().applyNegativeTransformation(imagePathField.getText()));
         intensityPanel.add(btnNegative);
         JButton btnLog = new JButton("Apply Log Transformation");
-        btnLog.addActionListener(e -> new IntensityTransformations().applyLogTransformation(imagePath));
+        btnLog.addActionListener(e -> new IntensityTransformations().applyLogTransformation(imagePathField.getText()));
         intensityPanel.add(btnLog);
-        add(intensityPanel);
+        centerPanel.add(intensityPanel);
 
         // ImageEnhancement Panel
         JPanel enhancementPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         enhancementPanel.setBorder(BorderFactory.createTitledBorder("Image Enhancement"));
         JButton btnGrayLevelSlicing = new JButton("Apply Gray Level Slicing");
-        btnGrayLevelSlicing.addActionListener(e -> new ImageEnhancement().applyGrayLevelSlicing(imagePath));
+        btnGrayLevelSlicing
+                .addActionListener(e -> new ImageEnhancement().applyGrayLevelSlicing(imagePathField.getText()));
         enhancementPanel.add(btnGrayLevelSlicing);
         JButton btnHistEq = new JButton("Apply Histogram Equalization");
-        btnHistEq.addActionListener(e -> new ImageEnhancement().applyHistogramEqualization(imagePath));
+        btnHistEq.addActionListener(e -> new ImageEnhancement().applyHistogramEqualization(imagePathField.getText()));
         enhancementPanel.add(btnHistEq);
-        add(enhancementPanel);
+        centerPanel.add(enhancementPanel);
 
         // ImageDenoising Panel
         JPanel denoisingPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         denoisingPanel.setBorder(BorderFactory.createTitledBorder("Image Denoising"));
         JButton btnMeanFilter = new JButton("Apply Mean Filter");
-        btnMeanFilter.addActionListener(e -> new ImageDenoising().applyMeanFilter(imagePath));
+        btnMeanFilter.addActionListener(e -> new ImageDenoising().applyMeanFilter(imagePathField.getText()));
         denoisingPanel.add(btnMeanFilter);
         JButton btnMedianFilter = new JButton("Apply Median Filter");
-        btnMedianFilter.addActionListener(e -> new ImageDenoising().applyMedianFilter(imagePath));
+        btnMedianFilter.addActionListener(e -> new ImageDenoising().applyMedianFilter(imagePathField.getText()));
         denoisingPanel.add(btnMedianFilter);
         JButton btnLaplacianFilter = new JButton("Apply Laplacian Filter");
-        btnLaplacianFilter.addActionListener(e -> new ImageDenoising().applyLaplacianFilter(imagePath));
+        btnLaplacianFilter.addActionListener(e -> new ImageDenoising().applyLaplacianFilter(imagePathField.getText()));
         denoisingPanel.add(btnLaplacianFilter);
-        add(denoisingPanel);
+        centerPanel.add(denoisingPanel);
 
         // GeometricTransformations Panel
         JPanel geometricPanel = new JPanel(new GridLayout(0, 2, 5, 5));
         geometricPanel.setBorder(BorderFactory.createTitledBorder("Geometric Transformations"));
         JButton btnRotate = new JButton("Apply Rotation");
-        btnRotate.addActionListener(e -> new GeometricTransformations().applyRotation(imagePath));
+        btnRotate.addActionListener(e -> new GeometricTransformations().applyRotation(imagePathField.getText()));
         geometricPanel.add(btnRotate);
         JButton btnScale = new JButton("Apply Scaling");
-        btnScale.addActionListener(e -> new GeometricTransformations().applyScaling(imagePath));
+        btnScale.addActionListener(e -> new GeometricTransformations().applyScaling(imagePathField.getText()));
         geometricPanel.add(btnScale);
         JButton btnTranslate = new JButton("Apply Translation");
-        btnTranslate.addActionListener(e -> new GeometricTransformations().applyTranslation(imagePath));
+        btnTranslate.addActionListener(e -> new GeometricTransformations().applyTranslation(imagePathField.getText()));
         geometricPanel.add(btnTranslate);
         JButton btnShear = new JButton("Apply Shear");
-        btnShear.addActionListener(e -> new GeometricTransformations().applyShear(imagePath));
+        btnShear.addActionListener(e -> new GeometricTransformations().applyShear(imagePathField.getText()));
         geometricPanel.add(btnShear);
-        add(geometricPanel);
+        centerPanel.add(geometricPanel);
+
+        add(centerPanel, BorderLayout.CENTER);
     }
 
     public static void main(String[] args) {

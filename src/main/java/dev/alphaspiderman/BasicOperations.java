@@ -20,27 +20,30 @@ public class BasicOperations {
     }
 
     public void playVideoFrameByFrame(String videoPath) {
-        Mat frame = new Mat();
-        VideoCapture capture = new VideoCapture(videoPath);
+        new Thread(() -> {
+            Mat frame = new Mat();
+            VideoCapture capture = new VideoCapture(videoPath);
 
-        if (!capture.isOpened()) {
-            System.out.println("Error: Could not open video file: " + videoPath);
-            return;
-        }
-
-        while (true) {
-            if (!capture.read(frame)) {
-                System.out.println("End of video or error reading frame.");
-                break;
+            if (!capture.isOpened()) {
+                System.out.println("Error: Could not open video file: " + videoPath);
+                return;
             }
 
-            HighGui.imshow("Video Frame", frame);
-            if (HighGui.waitKey(30) >= 0) {
-                break;
-            }
-        }
+            while (true) {
+                if (!capture.read(frame)) {
+                    System.out.println("End of video or error reading frame.");
+                    break;
+                }
 
-        capture.release();
+                HighGui.imshow("Video Frame", frame);
+                if (HighGui.waitKey(30) >= 0) {
+                    break;
+                }
+            }
+
+            capture.release();
+            HighGui.destroyWindow("Video Frame");
+        }).start();
     }
 
 }

@@ -25,7 +25,7 @@ public class IntensityTransformations {
         Core.bitwise_not(grayImage, negativeImage);
 
         HighGui.imshow("Negative Image", negativeImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 
     public void applyLogTransformation(String imagePath) {
@@ -49,6 +49,6 @@ public class IntensityTransformations {
         Core.normalize(logTransformedImage, logTransformedImage, 0, 255, Core.NORM_MINMAX, CvType.CV_8U);
 
         HighGui.imshow("Log Transformed Image", logTransformedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 }

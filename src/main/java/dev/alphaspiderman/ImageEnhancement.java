@@ -30,7 +30,7 @@ public class ImageEnhancement {
         }
 
         HighGui.imshow("Sliced Image", slicedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 
     public void applyHistogramEqualization(String imagePath) {
@@ -48,6 +48,6 @@ public class ImageEnhancement {
         Imgproc.equalizeHist(grayImage, equalizedImage);
 
         HighGui.imshow("Equalized Image", equalizedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 }

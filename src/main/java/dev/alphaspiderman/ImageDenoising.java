@@ -20,7 +20,7 @@ public class ImageDenoising {
         Mat denoisedImage = new Mat();
         Imgproc.GaussianBlur(grayImage, denoisedImage, new org.opencv.core.Size(3, 3), 0);
         HighGui.imshow("Mean Filtered Image", denoisedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 
     public void applyMedianFilter(String imagePath) {
@@ -37,7 +37,7 @@ public class ImageDenoising {
         Mat denoisedImage = new Mat();
         Imgproc.medianBlur(grayImage, denoisedImage, 5);
         HighGui.imshow("Median Filtered Image", denoisedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 
     public void applyLaplacianFilter(String imagePath) {
@@ -57,6 +57,6 @@ public class ImageDenoising {
         Imgproc.GaussianBlur(laplacianImage, denoisedImage, new org.opencv.core.Size(3, 3), 0);
 
         HighGui.imshow("Laplacian Filtered Image", denoisedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 }

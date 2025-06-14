@@ -21,7 +21,7 @@ public class GeometricTransformations {
         Mat rotatedImage = new Mat();
         Imgproc.warpAffine(loadedImage, rotatedImage, rotationMatrix, loadedImage.size());
         HighGui.imshow("Rotated Image", rotatedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
 
     }
 
@@ -37,7 +37,7 @@ public class GeometricTransformations {
         Imgproc.resize(loadedImage, scaledImage,
                 new org.opencv.core.Size(loadedImage.cols() * 0.5, loadedImage.rows() * 0.5));
         HighGui.imshow("Scaled Image", scaledImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 
     public void applyTranslation(String imagePath) {
@@ -57,7 +57,7 @@ public class GeometricTransformations {
         Mat translatedImage = new Mat();
         Imgproc.warpAffine(loadedImage, translatedImage, translationMatrix, loadedImage.size());
         HighGui.imshow("Translated Image", translatedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 
     public void applyShear(String imagePath) {
@@ -78,6 +78,6 @@ public class GeometricTransformations {
         Mat shearedImage = new Mat();
         Imgproc.warpAffine(loadedImage, shearedImage, shearMatrix, loadedImage.size());
         HighGui.imshow("Sheared Image", shearedImage);
-        HighGui.waitKey(0);
+        HighGui.waitKey(1);
     }
 }

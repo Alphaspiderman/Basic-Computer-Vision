@@ -6,6 +6,8 @@ import java.awt.*;
 public class MainGUI extends JFrame {
     private JTextField imagePathField;
     private JTextField videoPathField;
+    private JPanel centerPanel;
+    private CardLayout cardLayout;
 
     public MainGUI() {
         setTitle("Basic Computer Vision Operations");
@@ -17,32 +19,38 @@ public class MainGUI extends JFrame {
         JPanel pathPanel = new JPanel(new GridLayout(2, 2, 5, 5));
         pathPanel.setBorder(BorderFactory.createTitledBorder("Input Paths"));
         pathPanel.add(new JLabel("Image Path:"));
-        imagePathField = new JTextField(
-                "D:\\SampleImage.jpg");
+        imagePathField = new JTextField("D:\\SampleImage.jpg");
         pathPanel.add(imagePathField);
         pathPanel.add(new JLabel("Video Path:"));
-        videoPathField = new JTextField(
-                "D:\\sample.webm");
+        videoPathField = new JTextField("D:\\sample.webm");
         pathPanel.add(videoPathField);
         add(pathPanel, BorderLayout.NORTH);
 
-        // Center panel for operation buttons
-        JPanel centerPanel = new JPanel(new GridLayout(0, 1, 10, 10));
+        // Group selection panel
+        JPanel groupPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
+        String[] groups = { "Basic Operations", "Intensity Transformations", "Image Enhancement", "Image Denoising",
+                "Geometric Transformations" };
+        JComboBox<String> groupComboBox = new JComboBox<>(groups);
+        groupPanel.add(new JLabel("Select Operation Group:"));
+        groupPanel.add(groupComboBox);
+        add(groupPanel, BorderLayout.SOUTH);
+
+        // Center panel with CardLayout for operation groups
+        cardLayout = new CardLayout();
+        centerPanel = new JPanel(cardLayout);
 
         // BasicOperations Panel
-        JPanel basicOpsPanel = new JPanel(new GridLayout(0, 2, 5, 5));
-        basicOpsPanel.setBorder(BorderFactory.createTitledBorder("Basic Operations"));
+        JPanel basicOpsPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         JButton btnReadDisplayImage = new JButton("Read and Display Image");
         btnReadDisplayImage.addActionListener(e -> new BasicOperations().readAndDisplayImage(imagePathField.getText()));
         basicOpsPanel.add(btnReadDisplayImage);
         JButton btnPlayVideo = new JButton("Play Video Frame by Frame");
         btnPlayVideo.addActionListener(e -> new BasicOperations().playVideoFrameByFrame(videoPathField.getText()));
         basicOpsPanel.add(btnPlayVideo);
-        centerPanel.add(basicOpsPanel);
+        centerPanel.add(basicOpsPanel, "Basic Operations");
 
         // IntensityTransformations Panel
-        JPanel intensityPanel = new JPanel(new GridLayout(0, 2, 5, 5));
-        intensityPanel.setBorder(BorderFactory.createTitledBorder("Intensity Transformations"));
+        JPanel intensityPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         JButton btnNegative = new JButton("Apply Negative Transformation");
         btnNegative.addActionListener(
                 e -> new IntensityTransformations().applyNegativeTransformation(imagePathField.getText()));
@@ -50,11 +58,10 @@ public class MainGUI extends JFrame {
         JButton btnLog = new JButton("Apply Log Transformation");
         btnLog.addActionListener(e -> new IntensityTransformations().applyLogTransformation(imagePathField.getText()));
         intensityPanel.add(btnLog);
-        centerPanel.add(intensityPanel);
+        centerPanel.add(intensityPanel, "Intensity Transformations");
 
         // ImageEnhancement Panel
-        JPanel enhancementPanel = new JPanel(new GridLayout(0, 2, 5, 5));
-        enhancementPanel.setBorder(BorderFactory.createTitledBorder("Image Enhancement"));
+        JPanel enhancementPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         JButton btnGrayLevelSlicing = new JButton("Apply Gray Level Slicing");
         btnGrayLevelSlicing
                 .addActionListener(e -> new ImageEnhancement().applyGrayLevelSlicing(imagePathField.getText()));
@@ -62,11 +69,10 @@ public class MainGUI extends JFrame {
         JButton btnHistEq = new JButton("Apply Histogram Equalization");
         btnHistEq.addActionListener(e -> new ImageEnhancement().applyHistogramEqualization(imagePathField.getText()));
         enhancementPanel.add(btnHistEq);
-        centerPanel.add(enhancementPanel);
+        centerPanel.add(enhancementPanel, "Image Enhancement");
 
         // ImageDenoising Panel
-        JPanel denoisingPanel = new JPanel(new GridLayout(0, 2, 5, 5));
-        denoisingPanel.setBorder(BorderFactory.createTitledBorder("Image Denoising"));
+        JPanel denoisingPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         JButton btnMeanFilter = new JButton("Apply Mean Filter");
         btnMeanFilter.addActionListener(e -> new ImageDenoising().applyMeanFilter(imagePathField.getText()));
         denoisingPanel.add(btnMeanFilter);
@@ -76,11 +82,10 @@ public class MainGUI extends JFrame {
         JButton btnLaplacianFilter = new JButton("Apply Laplacian Filter");
         btnLaplacianFilter.addActionListener(e -> new ImageDenoising().applyLaplacianFilter(imagePathField.getText()));
         denoisingPanel.add(btnLaplacianFilter);
-        centerPanel.add(denoisingPanel);
+        centerPanel.add(denoisingPanel, "Image Denoising");
 
         // GeometricTransformations Panel
-        JPanel geometricPanel = new JPanel(new GridLayout(0, 2, 5, 5));
-        geometricPanel.setBorder(BorderFactory.createTitledBorder("Geometric Transformations"));
+        JPanel geometricPanel = new JPanel(new GridLayout(0, 1, 5, 5));
         JButton btnRotate = new JButton("Apply Rotation");
         btnRotate.addActionListener(e -> new GeometricTransformations().applyRotation(imagePathField.getText()));
         geometricPanel.add(btnRotate);
@@ -93,9 +98,17 @@ public class MainGUI extends JFrame {
         JButton btnShear = new JButton("Apply Shear");
         btnShear.addActionListener(e -> new GeometricTransformations().applyShear(imagePathField.getText()));
         geometricPanel.add(btnShear);
-        centerPanel.add(geometricPanel);
+        centerPanel.add(geometricPanel, "Geometric Transformations");
 
         add(centerPanel, BorderLayout.CENTER);
+
+        // ComboBox listener to switch operation group
+        groupComboBox.addActionListener(e -> {
+            String selected = (String) groupComboBox.getSelectedItem();
+            cardLayout.show(centerPanel, selected);
+        });
+        // Show the first group by default
+        cardLayout.show(centerPanel, groups[0]);
     }
 
     public static void main(String[] args) {

@@ -28,7 +28,8 @@ public class MainGUI extends JFrame {
 
         // Group selection panel
         JPanel groupPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 10));
-        String[] groups = { "Basic Operations", "Intensity Transformations", "Image Enhancement", "Image Denoising",
+        String[] groups = { "Basic Operations", "Edge Detection", "Intensity Transformations", "Image Enhancement",
+                "Image Denoising",
                 "Geometric Transformations" };
         JComboBox<String> groupComboBox = new JComboBox<>(groups);
         groupPanel.add(new JLabel("Select Operation Group:"));
@@ -48,6 +49,16 @@ public class MainGUI extends JFrame {
         btnPlayVideo.addActionListener(e -> new BasicOperations().playVideoFrameByFrame(videoPathField.getText()));
         basicOpsPanel.add(btnPlayVideo);
         centerPanel.add(basicOpsPanel, "Basic Operations");
+
+        // EdgeDetection Panel
+        JPanel edgeDetectionPanel = new JPanel(new GridLayout(0, 1, 5, 5));
+        JButton btnCanny = new JButton("Apply Canny Edge Detection");
+        btnCanny.addActionListener(e -> new EdgeDetection().applyCannyEdgeDetection(imagePathField.getText()));
+        edgeDetectionPanel.add(btnCanny);
+        JButton btnSobel = new JButton("Apply Sobel Edge Detection");
+        btnSobel.addActionListener(e -> new EdgeDetection().applySobelEdgeDetection(imagePathField.getText()));
+        edgeDetectionPanel.add(btnSobel);
+        centerPanel.add(edgeDetectionPanel, "Edge Detection");
 
         // IntensityTransformations Panel
         JPanel intensityPanel = new JPanel(new GridLayout(0, 1, 5, 5));

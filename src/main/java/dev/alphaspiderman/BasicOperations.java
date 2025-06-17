@@ -16,7 +16,7 @@ public class BasicOperations {
         }
 
         HighGui.imshow("Image", image);
-        HighGui.waitKey(1);
+        HighGui.waitKey(5);
     }
 
     public void playVideoFrameByFrame(String videoPath) {
